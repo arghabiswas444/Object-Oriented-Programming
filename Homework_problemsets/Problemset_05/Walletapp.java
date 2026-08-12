@@ -1,11 +1,13 @@
 class Wallet{
-    int balance ;
-    int deposit(int balance , int amount){
-        return (balance += amount) ;
+    private int balance ;
+    public int deposit( int amount){
+        this.balance = balance + amount ;
+        return balance ;
     }
-    int widraw(int balance , int amount){
+    public int widraw( int amount){
         if(balance >= amount){
-            return (balance -= amount) ;
+            this.balance = balance - amount ;
+            return balance ;
         }
         else{
             return -1 ;
@@ -20,7 +22,9 @@ public class Walletapp {
     public static void main(String[] args){
         Wallet balance_01 = new Wallet() ;
         Wallet balance_02 = new Wallet() ;
-        balance_01.display(balance_01.widraw(500,200)) ;
-        balance_02.display(balance_01.deposit(5300,2000)) ;
+        balance_01.display(balance_01.deposit(12000)) ;
+        balance_01.display(balance_01.widraw(200)) ;
+        balance_02.display(balance_02.deposit(2000)) ;
+        balance_02.display(balance_02.widraw(200)) ;
     }
 }
