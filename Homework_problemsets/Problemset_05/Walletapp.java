@@ -1,5 +1,24 @@
 class Wallet{
     private int balance ;
+    static int count = 0 ;
+    int i = 100 ;
+    private final int id ;
+    Wallet(){
+        this.balance = 0 ;
+        id = i + count ;
+        count++ ;
+    }
+    Wallet( int amount){
+        this.balance = amount ;
+        id = i + count ;
+        count++ ;
+    }
+    public int GetID(){
+        return id ;
+    }
+    public int GetBalance(){
+        return balance ;
+    }
     public int deposit( int amount){
         this.balance = balance + amount ;
         return balance ;
@@ -26,5 +45,7 @@ public class Walletapp {
         balance_01.display(balance_01.widraw(200)) ;
         balance_02.display(balance_02.deposit(2000)) ;
         balance_02.display(balance_02.widraw(200)) ;
+        balance_02.display(balance_02.GetID()) ;
+        balance_01.display(balance_01.GetID()) ;
     }
 }
